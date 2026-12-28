@@ -1,70 +1,60 @@
-# Getting Started with Create React App
+# Quiz Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A quiz app built with React. Users can solve ready-made quizzes or create their own.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- 3 built-in quizzes: English, C#, Math (5 questions each)
+- Navigation with Prev/Next and a question number panel
+- Answered questions are shown in blue, unanswered ones in red
+- Animated score after submitting, with correct answers and explanations
+- Custom quiz creation with Zod validation
+- Created quizzes are saved in `localStorage`
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React
+- react-hook-form
+- Zod 4 and @hookform/resolvers
+- CSS
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+```bash
+npm install
+npm install zod@4 react-hook-form @hookform/resolvers
+npm start
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+If you use Vite, run `npm run dev` instead of `npm start`.
 
-### `npm run build`
+## Project Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```text
+src/
+├── App.js                 # switches between pages
+├── App.css
+├── data/quizzes.js        # built-in quizzes
+├── schemas/quizSchema.js  # validation rules
+└── components/
+    ├── Home/              # start screen
+    ├── QuizList/          # quiz selection
+    ├── Quiz/              # solving a quiz
+    ├── QuestionCard/      # question text
+    ├── Options/           # answer options
+    ├── Navigator/         # question numbers
+    ├── Result/            # score and review
+    ├── CreateQuiz/        # quiz creation form
+    └── QuestionForm/      # form for a single question
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Validation Rules
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Field | Rule |
+|---|---|
+| Quiz title | 3-50 characters |
+| Number of questions | 3-20 |
+| Question text | 10-300 characters, no duplicates |
+| Options | exactly 4, each 1-100 characters, all different |
+| Correct answer | required |
+| Explanation | optional, up to 300 characters |
